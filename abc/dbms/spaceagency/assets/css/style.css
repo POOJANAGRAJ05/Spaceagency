@@ -1,0 +1,16 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+}
+
+.bg-gradient {
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+}
+
+.card {
+  border-radius: 15px;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
