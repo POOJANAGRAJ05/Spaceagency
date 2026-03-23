@@ -113,9 +113,33 @@ select {
         <option value="SELECT e.Name, b.Location FROM employee e JOIN branch b ON e.Branch_ID = b.Branch_ID;">Employee and their Branch</option>
         <option value="SELECT p.Title, p.Status, b.Location FROM project p JOIN branch b ON p.Branch_ID = b.Branch_ID;">Project Details by Branch</option>
         <option value="SELECT COUNT(Employee_ID) AS Total_Employees FROM employee;">Total Employees Count</option>
+        <option value="SELECT 
+    e.Employee_ID,
+    e.Name AS Employee_Name,
+    e.Designation,
+    e.Salary,
+    e.Date_of_Joining,
+    p.Project_ID,
+    p.Title AS Project_Title
+FROM Employee_Project ep
+JOIN Employee e ON ep.Employee_ID = e.Employee_ID
+JOIN Project p ON ep.Project_ID = p.Project_ID
+WHERE ep.Project_ID = 1;
+">check employee working on particular project</option>
+<option value="SELECT
+    p.Project_ID,
+    p.Title AS Project_Title,
+    e.Employee_ID,
+    e.Name AS Employee_Name,
+    e.Designation AS Employee_Designation
+FROM Employee_Project ep
+JOIN Employee e ON ep.Employee_ID = e.Employee_ID
+JOIN Project p ON ep.Project_ID = p.Project_ID
+ORDER BY p.Project_ID, e.Employee_ID;
+">check all projectto employee map </option>
       </select>
 
-      <label for="query">✍️ Write or Edit SQL Query:</label>
+      <label for="query">✍ Write or Edit SQL Query:</label>
       <textarea id="query" name="query" placeholder="Type your SQL query here..."><?php if(isset($_POST['query'])) echo htmlspecialchars($_POST['query']); ?></textarea>
       <br><br>
       <button type="submit" class="btn-run">▶ Run Query</button>
